@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow is a personal task manager for organizing daily activities and tracking progress.">
+    <title>TaskFlow | Personal Task Manager</title>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <h1>TaskFlow</h1>
+        <p>Your Personal Task Manager</p>
+
+        <!-- Navigation -->
+        <nav aria-label="Main Navigation">
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#my-tasks">My Tasks</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+
+        <!-- User Profile -->
+        <section aria-label="User Profile">
+            <h2>User Profile</h2>
+            <p><strong>Name:</strong> Student</p>
+            <p><strong>Role:</strong> Task Manager User</p>
+        </section>
+    </header>
+
+
+    <main>
+
+        <!-- ================= DASHBOARD ================= -->
+        <section id="dashboard">
+            <h2>Dashboard Overview</h2>
+            <p>Welcome to your personal task management dashboard.</p>
+
+            <article>
+                <h3>Total Tasks</h3>
+                <p>15</p>
+            </article>
+
+            <article>
+                <h3>Completed Tasks</h3>
+                <p>7</p>
+            </article>
+
+            <article>
+                <h3>Pending Tasks</h3>
+                <p>5</p>
+            </article>
+
+            <article>
+                <h3>Overdue Tasks</h3>
+                <p>3</p>
+            </article>
+        </section>
+
+
+        <!-- ================= TASK CREATION FORM ================= -->
+        <section id="create-task">
+            <h2>Create a New Task</h2>
+            <p>Fill in the information below to create a new task.</p>
+
+            <form action="#" method="post">
+
+                <fieldset>
+                    <legend>Task Information</legend>
+
+                    <!-- Task Title -->
+                    <div>
+                        <label for="task-title">Task Title:</label>
+                        <input
+                            type="text"
+                            id="task-title"
+                            name="task-title"
+                            placeholder="Enter task title"
+                            required
+                        >
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label for="description">Description:</label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Describe your task"
+                        ></textarea>
+                    </div>
+
+                    <!-- Due Date -->
+                    <div>
+                        <label for="due-date">Due Date:</label>
+                        <input
+                            type="date"
+                            id="due-date"
+                            name="due-date"
+                            required
+                        >
+                    </div>
+
+                    <!-- Priority -->
+                    <div>
+                        <label for="priority">Priority:</label>
+                        <select id="priority" name="priority" required>
+                            <option value="">Select Priority</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <!-- Category -->
+                    <div>
+                        <label for="category">Category:</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="personal">Personal</option>
+                            <option value="education">Education</option>
+                            <option value="work">Work</option>
+                            <option value="health">Health</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Status -->
+                    <div>
+                        <label for="status">Status:</label>
+                        <select id="status" name="status" required>
+                            <option value="">Select Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                </fieldset>
+
+                <!-- Reminder -->
+                <fieldset>
+                    <legend>Task Reminder</legend>
+
+                    <input
+                        type="checkbox"
+                        id="reminder"
+                        name="reminder"
+                        value="yes"
+                    >
+
+                    <label for="reminder">
+                        Enable task reminder
+                    </label>
+                </fieldset>
+
+                <!-- Submit -->
+                <button type="submit">Submit Task</button>
+
+                <button type="reset">Clear Form</button>
+
+            </form>
+        </section>
+
+
+        <!-- ================= TASK SEARCH AND FILTER ================= -->
+        <section id="task-search">
+            <h2>Search and Filter Tasks</h2>
+
+            <form action="#" method="get">
+
+                <div>
+                    <label for="search-task">Search by Task Name:</label>
+                    <input
+                        type="search"
+                        id="search-task"
+                        name="search"
+                        placeholder="Search your tasks..."
+                    >
+                </div>
+
+                <div>
+                    <label for="filter-category">Filter by Category:</label>
+                    <select id="filter-category" name="category">
+                        <option value="">All Categories</option>
+                        <option value="personal">Personal</option>
+                        <option value="education">Education</option>
+                        <option value="work">Work</option>
+                        <option value="health">Health</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="filter-status">Filter by Status:</label>
+                    <select id="filter-status" name="status">
+                        <option value="">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <button type="submit">Search Tasks</button>
+
+            </form>
+        </section>
+
+
+        <!-- ================= TASK LIST ================= -->
+        <section id="my-tasks">
+            <h2>My Tasks</h2>
+            <p>Here is a list of your current tasks.</p>
+
+            <table border="1">
+
+                <caption>Personal Task List</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Task Title</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Due Date</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Completed</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Complete HTML Assignment</td>
+                        <td>Finish the HTML bootcamp project.</td>
+                        <td>2026-12-11</td>
+                        <td>High</td>
+                        <td>Education</td>
+                        <td>In Progress</td>
+                        <td>
+                            <input type="checkbox" id="complete-1" name="completed-1">
+                            <label for="complete-1">Done</label>
+                        </td>
+                        <td>
+                            <button type="button">Edit</button>
+                            <button type="button">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Study JavaScript</td>
+                        <td>Practice JavaScript fundamentals.</td>
+                        <td>2026-12-13</td>
+                        <td>High</td>
+                        <td>Education</td>
+                        <td>Pending</td>
+                        <td>
+                            <input type="checkbox" id="complete-2" name="completed-2">
+                            <label for="complete-2">Done</label>
+                        </td>
+                        <td>
+                            <button type="button">Edit</button>
+                            <button type="button">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Read a Book</td>
+                        <td>Read at least ten pages.</td>
+                        <td>2026-12-14</td>
+                        <td>Low</td>
+                        <td>Personal</td>
+                        <td>Pending</td>
+                        <td>
+                            <input type="checkbox" id="complete-3" name="completed-3">
+                            <label for="complete-3">Done</label>
+                        </td>
+                        <td>
+                            <button type="button">Edit</button>
+                            <button type="button">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Exercise</td>
+                        <td>Complete a 30-minute workout.</td>
+                        <td>2026-12-12</td>
+                        <td>Medium</td>
+                        <td>Health</td>
+                        <td>In Progress</td>
+                        <td>
+                            <input type="checkbox" id="complete-4" name="completed-4">
+                            <label for="complete-4">Done</label>
+                        </td>
+                        <td>
+                            <button type="button">Edit</button>
+                            <button type="button">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Organize Study Desk</td>
+                        <td>Clean and arrange the study desk.</td>
+                        <td>2026-12-15</td>
+                        <td>Low</td>
+                        <td>Personal</td>
+                        <td>Completed</td>
+                        <td>
+                            <input
+                                type="checkbox"
+                                id="complete-5"
+                                name="completed-5"
+                                checked
+                            >
+                            <label for="complete-5">Done</label>
+                        </td>
+                        <td>
+                            <button type="button">Edit</button>
+                            <button type="button">Delete</button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+        </section>
+
+
+        <!-- ================= TASK CATEGORIES ================= -->
+        <section id="categories">
+            <h2>Task Categories</h2>
+            <p>Organize your tasks into different categories.</p>
+
+            <article>
+                <h3>1. Personal</h3>
+                <p>Daily activities and personal responsibilities.</p>
+                <p>Example: Reading books and organizing your room.</p>
+            </article>
+
+            <article>
+                <h3>2. Education</h3>
+                <p>Assignments, studying, and academic activities.</p>
+                <p>Example: Completing assignments and preparing for exams.</p>
+            </article>
+
+            <article>
+                <h3>3. Work</h3>
+                <p>Professional tasks and work-related responsibilities.</p>
+                <p>Example: Completing projects and attending meetings.</p>
+            </article>
+
+            <article>
+                <h3>4. Health</h3>
+                <p>Exercise, fitness, and health-related activities.</p>
+                <p>Example: Exercising and maintaining a healthy lifestyle.</p>
+            </article>
+
+            <article>
+                <h3>5. Other</h3>
+                <p>Activities that do not belong to the categories above.</p>
+                <p>Example: Shopping and other personal activities.</p>
+            </article>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+        <section id="about">
+            <h2>About TaskFlow</h2>
+
+            <p>
+                TaskFlow is a personal task management application
+                designed to help users organize their daily activities,
+                manage responsibilities, and track their progress.
+            </p>
+
+            <p>
+                It provides a simple way to create tasks, assign priorities,
+                organize categories, and monitor task completion.
+            </p>
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <h2>TaskFlow</h2>
+
+        <p>Personal Task Manager</p>
+
+        <p>
+            Copyright &copy; 2026 TaskFlow.
+            All rights reserved.
+        </p>
+
+        <p>Developed by: Student Developer</p>
+
+        <p>
+            Contact:
+            <a href="mailto:your-email@example.com">
+                Send Email
+            </a>
+        </p>
+
+        <p>
+            <a href="#dashboard">Back to Top</a>
+        </p>
+    </footer>
+
+</body>
+</html>
