@@ -1,0 +1,1030 @@
+
+/* ==========================================
+   1. CSS RESET AND VARIABLES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color palette */
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --primary-light: #eef2ff;
+
+    --background: #f5f7fc;
+    --white: #ffffff;
+
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+
+    /* Status colors */
+    --success: #15803d;
+    --success-bg: #dcfce7;
+
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+
+    --info: #1d4ed8;
+    --info-bg: #dbeafe;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+
+    /* Border radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background);
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+a:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   2. HEADER AND NAVIGATION
+========================================== */
+
+.main-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.tagline {
+    width: 100%;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.main-navigation {
+    width: 100%;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+}
+
+.nav-link {
+    display: block;
+    padding: 0.6rem 0.8rem;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+}
+
+.nav-link:hover {
+    color: var(--primary);
+    background-color: var(--primary-light);
+}
+
+.user-profile {
+    width: 100%;
+    padding: var(--space-sm);
+    background-color: var(--primary-light);
+    border-radius: var(--radius-md);
+}
+
+.profile-title {
+    margin-bottom: 0.5rem;
+    color: var(--primary-dark);
+    font-size: 1rem;
+}
+
+.user-profile p {
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================
+   3. MAIN CONTENT AND SECTIONS
+========================================== */
+
+.main-content {
+    width: min(1200px, 92%);
+    margin: var(--space-lg) auto;
+}
+
+.main-content > section {
+    min-width: 0;
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md);
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.section-title {
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-xs);
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.section-description {
+    margin-bottom: var(--space-md);
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+
+/* ==========================================
+   4. DASHBOARD STATISTICS
+========================================== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+}
+
+.dashboard > .section-title,
+.dashboard > .section-description {
+    grid-column: 1 / -1;
+}
+
+.stat-card {
+    padding: var(--space-md);
+    background-color: var(--primary-light);
+    border: 1px solid #e0e7ff;
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-md);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-label {
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.stat-number {
+    color: var(--primary);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.completed-card {
+    border-left-color: var(--success);
+}
+
+.completed-card .stat-number {
+    color: var(--success);
+}
+
+.pending-card {
+    border-left-color: var(--warning);
+}
+
+.pending-card .stat-number {
+    color: var(--warning);
+}
+
+.overdue-card {
+    border-left-color: var(--danger);
+}
+
+.overdue-card .stat-number {
+    color: var(--danger);
+}
+
+
+/* ==========================================
+   5. TASK CREATION FORM
+========================================== */
+
+.task-form {
+    width: 100%;
+}
+
+.form-group {
+    min-width: 0;
+    margin-bottom: var(--space-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.form-group legend {
+    padding: 0 0.5rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.form-field {
+    margin-bottom: var(--space-sm);
+}
+
+.form-field label,
+.search-field label,
+.filter-field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.7rem 0.8rem;
+    color: var(--text-dark);
+    background-color: var(--white);
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-control:hover {
+    border-color: var(--primary);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.form-control:required:invalid:not(:focus) {
+    border-color: #cbd5e1;
+}
+
+/* Reminder */
+
+.reminder-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.reminder-label {
+    display: inline-block;
+    margin-left: 0.3rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* Form buttons */
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+
+/* ==========================================
+   6. BUTTON STYLES
+========================================== */
+
+.btn {
+    display: inline-block;
+    min-height: 42px;
+    padding: 0.65rem 1.1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    color: var(--white);
+    background-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    color: var(--text-dark);
+    background-color: #e2e8f0;
+}
+
+.btn-secondary:hover {
+    background-color: #cbd5e1;
+}
+
+.btn-edit {
+    color: var(--white);
+    background-color: #2563eb;
+}
+
+.btn-edit:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-delete {
+    color: var(--white);
+    background-color: var(--danger);
+}
+
+.btn-delete:hover {
+    background-color: #b91c1c;
+}
+
+
+/* ==========================================
+   7. SEARCH AND FILTER
+========================================== */
+
+.search-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.search-field,
+.filter-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-button {
+    align-self: flex-start;
+}
+
+
+/* ==========================================
+   8. TASK LIST AND TABLE
+========================================== */
+
+.task-list-section {
+    overflow: hidden;
+}
+
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.task-table caption {
+    padding: var(--space-sm);
+    color: var(--text-light);
+    font-weight: 600;
+    text-align: left;
+}
+
+.task-table th {
+    padding: 0.8rem;
+    color: var(--white);
+    background-color: var(--primary);
+    text-align: left;
+}
+
+.task-table td {
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.task-table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.task-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Task priority badges */
+
+.priority-high {
+    color: #b91c1c;
+    background-color: var(--danger-bg);
+    font-weight: 700;
+}
+
+.priority-medium {
+    color: var(--warning);
+    background-color: var(--warning-bg);
+    font-weight: 700;
+}
+
+.priority-low {
+    color: var(--success);
+    background-color: var(--success-bg);
+    font-weight: 700;
+}
+
+/* Task status badges */
+
+.status-pending {
+    color: var(--warning);
+    background-color: var(--warning-bg);
+    font-weight: 700;
+}
+
+.status-in-progress {
+    color: var(--info);
+    background-color: var(--info-bg);
+    font-weight: 700;
+}
+
+.status-completed {
+    color: var(--success);
+    background-color: var(--success-bg);
+    font-weight: 700;
+}
+
+/* Completed task */
+
+.completed-task {
+    background-color: #f0fdf4;
+}
+
+.completed-task > td:first-child {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.completed-task > td:first-child {
+    text-decoration: line-through;
+    text-decoration-color: #86efac;
+}
+
+/* Task action buttons */
+
+.task-actions {
+    white-space: nowrap;
+}
+
+.task-actions .btn {
+    margin: 0.2rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+/* Checkboxes */
+
+.task-table input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.task-table label {
+    display: inline;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   9. CATEGORY CARDS
+========================================== */
+
+.categories-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+}
+
+.categories-section > .section-title,
+.categories-section > .section-description {
+    grid-column: 1 / -1;
+}
+
+.category-card {
+    padding: var(--space-md);
+    background-color: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-md);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.category-card h3 {
+    margin-bottom: var(--space-xs);
+    font-size: 1.05rem;
+}
+
+.category-card p {
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.personal-category {
+    border-left-color: #8b5cf6;
+}
+
+.personal-category h3 {
+    color: #7c3aed;
+}
+
+.education-category {
+    border-left-color: #2563eb;
+}
+
+.education-category h3 {
+    color: #1d4ed8;
+}
+
+.work-category {
+    border-left-color: #ea580c;
+}
+
+.work-category h3 {
+    color: #c2410c;
+}
+
+.health-category {
+    border-left-color: #16a34a;
+}
+
+.health-category h3 {
+    color: #15803d;
+}
+
+.other-category {
+    border-left-color: #64748b;
+}
+
+.other-category h3 {
+    color: #475569;
+}
+
+
+/* ==========================================
+   10. ABOUT SECTION
+========================================== */
+
+.about-section {
+    background: linear-gradient(135deg, #eef2ff, #ffffff);
+}
+
+.about-section p {
+    max-width: 800px;
+    margin-bottom: var(--space-sm);
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   11. FOOTER
+========================================== */
+
+.main-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: var(--space-xl) var(--space-md);
+    color: #e2e8f0;
+    background-color: #172554;
+    text-align: center;
+}
+
+.footer-logo {
+    color: var(--white);
+    font-size: 1.8rem;
+}
+
+.main-footer p {
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+}
+
+.main-footer a {
+    color: #a5b4fc;
+    font-weight: 600;
+}
+
+.main-footer a:hover {
+    color: var(--white);
+}
+
+
+/* ==========================================
+   12. TABLET RESPONSIVE DESIGN
+   768px and above
+========================================== */
+
+@media (min-width: 768px) {
+
+    /* Header */
+
+    .main-header {
+        padding: var(--space-md) 4%;
+    }
+
+    .tagline {
+        width: auto;
+        margin-right: auto;
+    }
+
+    .main-navigation {
+        width: auto;
+    }
+
+    .nav-list {
+        justify-content: center;
+    }
+
+    .user-profile {
+        width: auto;
+        min-width: 170px;
+    }
+
+    /* Dashboard */
+
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Task form */
+
+    .form-group:first-of-type {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm);
+    }
+
+    .form-group:first-of-type legend {
+        grid-column: 1 / -1;
+    }
+
+    /* Search */
+
+    .search-form {
+        flex-direction: row;
+        align-items: flex-end;
+        flex-wrap: wrap;
+    }
+
+    /* Categories */
+
+    .categories-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Footer */
+
+    .main-footer {
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        text-align: left;
+    }
+
+    /* Restore table layout */
+
+    .task-table {
+        display: table;
+        table-layout: fixed;
+        font-size: 0.78rem;
+    }
+
+    .task-table thead {
+        display: table-header-group;
+    }
+
+    .task-table tbody {
+        display: table-row-group;
+    }
+
+    .task-table tr {
+        display: table-row;
+    }
+
+    .task-table th,
+    .task-table td {
+        display: table-cell;
+        padding: 0.5rem;
+    }
+}
+
+
+/* ==========================================
+   13. DESKTOP RESPONSIVE DESIGN
+   1024px and above
+========================================== */
+
+@media (min-width: 1024px) {
+
+    .main-header {
+        padding: var(--space-md) 5%;
+    }
+
+    .main-content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-lg);
+        align-items: start;
+    }
+
+    .main-content > section {
+        margin-bottom: 0;
+    }
+
+    /* Full-width sections */
+
+    .dashboard,
+    .search-section,
+    .categories-section,
+    .about-section {
+        grid-column: 1 / -1;
+    }
+
+    /* Side-by-side form and task list */
+
+    .create-task-section {
+        grid-column: 1;
+    }
+
+    .task-list-section {
+        grid-column: 2;
+        min-width: 0;
+    }
+
+    /* Four statistics in one row */
+
+    .dashboard {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* Five categories in one row */
+
+    .categories-section {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    /* Search bar */
+
+    .search-form {
+        flex-wrap: nowrap;
+    }
+
+    /* Table */
+
+    .task-table {
+        font-size: 0.73rem;
+    }
+
+    .task-table th,
+    .task-table td {
+        padding: 0.4rem;
+    }
+
+    .task-actions .btn {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.7rem;
+    }
+}
+
+
+/* ==========================================
+   14. LARGE DESKTOP
+   1280px and above
+========================================== */
+
+@media (min-width: 1280px) {
+
+    .main-content {
+        width: min(1200px, 92%);
+    }
+
+    .main-header {
+        padding-left: max(4%, calc((100% - 1200px) / 2));
+        padding-right: max(4%, calc((100% - 1200px) / 2));
+    }
+
+    .task-table {
+        font-size: 0.8rem;
+    }
+
+    .task-table th,
+    .task-table td {
+        padding: 0.55rem;
+    }
+}
+
+
+/* ==========================================
+   15. MOBILE TASK TABLE
+   Below 768px
+========================================== */
+
+@media (max-width: 767px) {
+
+    .task-table {
+        display: block;
+        width: 100%;
+    }
+
+    .task-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .task-table tbody {
+        display: grid;
+        gap: var(--space-md);
+    }
+
+    .task-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        padding: var(--space-sm);
+        background-color: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+    }
+
+    .task-table tbody td {
+        display: block;
+        min-width: 0;
+        padding: 0.5rem;
+        border: none;
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+    }
+
+    .task-table tbody td::before {
+        display: block;
+        margin-bottom: 0.3rem;
+        color: var(--text-light);
+        font-size: 0.7rem;
+        font-weight: 700;
+    }
+
+    .task-table tbody td:nth-child(1)::before {
+        content: "TASK TITLE";
+    }
+
+    .task-table tbody td:nth-child(2)::before {
+        content: "DESCRIPTION";
+    }
+
+    .task-table tbody td:nth-child(3)::before {
+        content: "DUE DATE";
+    }
+
+    .task-table tbody td:nth-child(4)::before {
+        content: "PRIORITY";
+    }
+
+    .task-table tbody td:nth-child(5)::before {
+        content: "CATEGORY";
+    }
+
+    .task-table tbody td:nth-child(6)::before {
+        content: "STATUS";
+    }
+
+    .task-table tbody td:nth-child(7)::before {
+        content: "COMPLETED";
+    }
+
+    .task-table tbody td:nth-child(8) {
+        grid-column: 1 / -1;
+    }
+
+    .task-table tbody td:nth-child(8)::before {
+        content: "ACTIONS";
+    }
+}
+
+
+/* ==========================================
+   16. SMALL PHONE
+========================================== */
+
+@media (max-width: 400px) {
+
+    .main-content {
+        width: 94%;
+    }
+
+    .main-content > section {
+        padding: 1rem;
+    }
+
+    .main-header {
+        padding: 1rem;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .nav-link {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .stat-number {
+        font-size: 1.7rem;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}
